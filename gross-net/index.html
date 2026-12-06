@@ -23,6 +23,18 @@
   <link rel="stylesheet" href="../tncn/style.css?v=20261111_v4"> <!-- Tái sử dụng CSS report của TNCN -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7233790992400404"
      crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+    document.addEventListener("keydown", function(e) {
+      if (
+        e.key === "F12" ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+        ((e.ctrlKey || e.metaKey) && ["U", "u"].includes(e.key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  </script>
 </head>
 <body>
 
