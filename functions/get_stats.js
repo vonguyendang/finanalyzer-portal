@@ -14,12 +14,16 @@ const INITIAL_FAKE_STATS = {
 };
 
 export async function onRequest(context) {
-    const { env } = context;
-    
+    const { request, env } = context;
+
     const corsHeaders = {
         'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json; charset=utf-8'
     };
+
+    if (request.method !== 'GET') {
+        return new Response(JSON.stringify({ status: "error", message: "Method not allowed" }), { status: 405, headers: corsHeaders });
+    }
 
     try {
         // Lấy real stats từ KV

@@ -1,3 +1,5 @@
 .DS_Store
 **/.DS_Store
 **/node_modulesfake_stats_state.json
+
+dist/

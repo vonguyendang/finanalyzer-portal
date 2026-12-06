@@ -8,6 +8,19 @@ export async function onRequest(context) {
         'Content-Type': 'application/json; charset=utf-8'
     };
 
+    // Chỉ cho phép GET, POST, OPTIONS
+    if (!['GET', 'POST', 'OPTIONS'].includes(request.method)) {
+        return new Response(JSON.stringify({ status: "error", message: "Method not allowed" }), { status: 405, headers: corsHeaders });
+    }
+
+    // Giới hạn kích thước payload POST
+    if (request.method === 'POST') {
+        const contentLength = parseInt(request.headers.get('Content-Length') || '0', 10);
+        if (contentLength > 1024) {
+            return new Response(JSON.stringify({ status: "error", message: "Payload too large" }), { status: 413, headers: corsHeaders });
+        }
+    }
+
     // Xử lý preflight request
     if (request.method === 'OPTIONS') {
         return new Response(null, { headers: corsHeaders });
@@ -57,8 +70,13 @@ export async function onRequest(context) {
             }
         }
 
-        // Cập nhật biến đếm nhanh
-        if (appId !== 'home' && appId !== 'unknown') {
+        const ALLOWED_APPS = new Set([
+            'bctc', 'kthkd', 'tracuu-hkd', 'tncn', 'vat', 'bhxh1lan',
+            'gross-net', 'bhtn', 'thaisan', 'laivay', 'khanangvay', 'tietkiem'
+        ]);
+
+        // Cập nhật biến đếm nhanh (chỉ ghi nhận app_id hợp lệ)
+        if (ALLOWED_APPS.has(appId)) {
             // Đọc dữ liệu cũ
             let realStats = await env.FINANALYZER_KV.get('real_stats', { type: 'json' });
             if (!realStats || typeof realStats !== 'object') {
